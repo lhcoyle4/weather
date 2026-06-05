@@ -10,6 +10,7 @@ pip install pyowm astral
 """
 
 
+import os
 import datetime
 import random
 from pyowm.owm import OWM
@@ -191,7 +192,17 @@ def get_upcoming_events(current_date):
 
 if __name__ == "__main__":
     # --- CONFIGURATION ---
-    API_KEY = "41b056a107f85173970e0fbfb6caead8" 
+    # Confession from the management: I originally hardcoded my OpenWeatherMap
+    # key right here, in plaintext, in a PUBLIC repo, where approximately the
+    # entire internet was free to admire it. It sat there cheerfully for ages
+    # until a security sweep found it and I experienced the very specific shame
+    # of a man who has leaked his own credentials to forecast the weather in a
+    # town he already lives in. So now it loads from the environment, the old
+    # key is being rotated into early retirement, and I am choosing to believe
+    # this was the architecture I intended all along.
+    API_KEY = os.environ.get("OWM_API_KEY")
+    if not API_KEY:
+        raise SystemExit("Set OWM_API_KEY to your OpenWeatherMap API key, e.g. export OWM_API_KEY=xxxx")
     CITY = "South Portland"
     COUNTRY = "US"
 
